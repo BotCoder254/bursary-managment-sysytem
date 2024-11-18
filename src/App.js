@@ -1,24 +1,27 @@
-import logo from './logo.svg';
-import './App.css';
+import { ChakraProvider } from '@chakra-ui/react';
+import { BrowserRouter as Router } from 'react-router-dom';
+import { AuthProvider } from './contexts/AuthContext';
+import { UserProfileProvider } from './contexts/UserProfileContext';
+import theme from './theme';
+import AppRoutes from './routes/index';
+import Layout from './components/layout/Layout';
+import ErrorBoundary from './components/shared/ErrorBoundary';
 
 function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <ChakraProvider theme={theme}>
+      <ErrorBoundary>
+        <Router>
+          <AuthProvider>
+            <UserProfileProvider>
+              <Layout>
+                <AppRoutes />
+              </Layout>
+            </UserProfileProvider>
+          </AuthProvider>
+        </Router>
+      </ErrorBoundary>
+    </ChakraProvider>
   );
 }
 
